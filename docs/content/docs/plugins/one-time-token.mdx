@@ -55,6 +55,21 @@ type verifyOneTimeToken = {
 
 This will return the session that was attached to the token.
 
+### 3. Add the client plugin
+
+Next, include the oneTimeTokenClient plugin in your authentication client instance.
+
+```ts title="auth-client.ts"
+import { createAuthClient } from "better-auth/client"
+import { oneTimeTokenClient } from "better-auth/client/plugins"
+
+export const authClient = createAuthClient({
+    plugins: [
+        oneTimeTokenClient()
+    ]
+})
+```
+
 ## Options
 
 These options can be configured when adding the `oneTimeToken` plugin:
